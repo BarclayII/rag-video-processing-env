@@ -1,67 +1,59 @@
 [project]
-name = "rag-video-processing-env"
+name = "ragall-video"
 version = "0.1.0"
-description = "Environment setup for RAG-Anything with VideoRAG video processing"
-readme = "README.md"
-requires-python = ">=3.10,<3.13"
-license = { text = "MIT" }
-authors = [
-    { name = "Quan Gan", email = "coin2028@hotmail.com" }
-]
-
+requires-python = ">=3.11"
 dependencies = [
-    # Core RAG-Anything
-    "raganything @ git+https://github.com/BarclayII/RAG-Anything.git",
+    # RAG-Anything dependencies
+    "huggingface_hub",
+    "lightrag-hku",
+    "mineru[core]",
+    "tqdm",
 
-    # Video processing dependencies - compatible versions
-    "torch>=2.1.2",
-    "torchvision>=0.16.2",
-    "torchaudio>=2.1.2",
-    "accelerate>=0.30.1",
-    "bitsandbytes>=0.43.1",
+    # VideoRAG core dependencies - testing PyTorch 2.6.0
+    "numpy>=1.26.4",
+    "torch>=2.6.0",
+    "torchvision>=0.19.0",
+    "torchaudio>=2.6.0",
 
-    # Video processing utilities
+    # Video processing
     "moviepy==1.0.3",
+    "eva-decord==0.6.1",
 
-    # Multi-modal and vision libraries
+    # Multi-modal and vision
     "timm",
     "ftfy",
     "regex",
     "einops",
     "fvcore",
-    "eva-decord==0.6.1",
     "iopath",
     "matplotlib",
     "types-regex",
-    "cartopy",
 
-    # Audio processing
-    "ctranslate2==4.4.0",
-    "faster-whisper==1.0.3",
-
-    # Vector databases
+    # Vector DB and storage
+    "ctranslate2>=4.4.0",
+    "faster_whisper>=1.0.3",
     "neo4j",
     "hnswlib",
     "xxhash",
     "nano-vectordb",
 
-    # Language models
-    "transformers>=4.37.1",
+    # LLM and utilities
+    "transformers>=4.49.0",
     "tiktoken",
+    "openai",
     "tenacity",
-    "ollama==0.5.3",
 
-    # ImageBind (installed separately, see setup.sh)
-    # pytorchvideo (installed from patched fork, see setup.sh)
+    # Quantization for MiniCPM-V int4 model
+    "bitsandbytes>=0.42.0",
+
+    # ImageBind - latest main branch with PyTorch 2.x support
+    # This also brings in pytorchvideo as a dependency
+    "imagebind @ git+https://github.com/facebookresearch/ImageBind.git",
 ]
 
-[build-system]
-requires = ["setuptools>=64", "wheel"]
-build-backend = "setuptools.build_meta"
-
 [tool.uv]
-# Use this environment for development
 dev-dependencies = [
     "pytest>=6.0",
     "pytest-asyncio",
+    "python-dotenv",
 ]
